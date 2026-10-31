@@ -190,3 +190,11 @@ function createProjectCard(project) {
 
   return card;
 }
+
+//theme changing button
+
+const themeButton = document.getElementById("theme-toggle");
+
+themeButton.addEventListener("click", function () {
+  document.body.classList.toggle("light-theme");
+});
