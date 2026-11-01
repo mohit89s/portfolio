@@ -16,7 +16,7 @@ document.getElementById("personal-intro").textContent = personal.introduction;
 const container = document.getElementById("projects-container");
 
 //card for every project
-projects.forEach(function (project) {
+projects.forEach((project) => {
   const card = createProjectCard(project);
 
   container.appendChild(card);
@@ -24,7 +24,7 @@ projects.forEach(function (project) {
 
 const educationContainer = document.getElementById("education-container");
 
-education.forEach(function (item) {
+education.forEach((item) => {
   const card = document.createElement("article");
   card.className = "education-card";
 
@@ -47,7 +47,7 @@ education.forEach(function (item) {
 
 const experienceContainer = document.getElementById("experience-container");
 
-experience.forEach(function (job) {
+experience.forEach((job) => {
   const card = document.createElement("article");
   card.className = "experience-card";
 
@@ -73,7 +73,7 @@ experience.forEach(function (job) {
 
 const skillsContainer = document.getElementById("skills-container");
 
-skills.forEach(function (group) {
+skills.forEach((group) => {
   const card = document.createElement("article");
   card.className = "skill-card";
 
@@ -83,7 +83,7 @@ skills.forEach(function (group) {
   const skillList = document.createElement("span");
   skillList.className = "skill-list";
 
-  group.items.forEach(function (skill) {
+  group.items.forEach((skill) => {
     const badge = document.createElement("span");
     badge.className = "skill-badge";
     badge.textContent = skill;
