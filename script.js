@@ -198,3 +198,16 @@ const themeButton = document.getElementById("theme-toggle");
 themeButton.addEventListener("click", function () {
   document.body.classList.toggle("light-theme");
 });
+
+const toggleButton = document.getElementById("toggle-about");
+const extraText = document.getElementById("about-extra");
+
+toggleButton.addEventListener("click", function () {
+  if (extraText.hidden) {
+    extraText.hidden = false;
+    toggleButton.textContent = "Show Less";
+  } else {
+    extraText.hidden = true;
+    toggleButton.textContent = "Show More";
+  }
+});
