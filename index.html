@@ -79,6 +79,18 @@
 
       <div id="contact-container", class="contact-links"> </div>
 
+      <form action="post" id="contact-form">
+
+        <input type="text" name="user-name" id="user-name" placeholder="Enter Your Name" required>
+        <input type="email" name="user-email" id="user-email" placeholder="Enter Your Email" required>
+        <textarea name="user-message" id="user-message" placeholder="Write Your Message Here" required></textarea>
+        <button type="submit">Send Message</button>
+        <button type="reset" id="contact-form-reset" hidden></button>
+
+        <p id="form-feedback"></p>
+
+      </form>
+
     </section>
   </main>
 

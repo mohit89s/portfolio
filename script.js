@@ -211,3 +211,24 @@ toggleButton.addEventListener("click", function () {
     toggleButton.textContent = "Show More";
   }
 });
+
+const contactForm = document.getElementById("contact-form");
+
+contactForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const name = document.getElementById("user-name").value.trim();
+  const email = document.getElementById("user-email").value.trim();
+  const message = document.getElementById("user-message").value.trim();
+
+  const feedback = document.getElementById("form-feedback");
+
+  if (name === "" || email === "" || message === "") {
+    feedback.textContent = "Please fill all field";
+    return;
+  }
+
+  feedback.textContent = `Thank you ${name} your form is submitted successfully`;
+
+  contactForm.reset();
+});
