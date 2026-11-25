@@ -232,3 +232,18 @@ contactForm.addEventListener("submit", function (event) {
 
   contactForm.reset();
 });
+
+const projectTitles = projects.map((project) => {
+  return project.title;
+});
+console.log("Project Titles:- ", projectTitles);
+
+const githubProjects = projects.filter((project) => {
+  return project.github;
+});
+console.log("Projects with github links:-", githubProjects);
+
+const selectedProject = projects.find((project) => {
+  return project.id === 2;
+});
+console.log("Selected Project:- ", selectedProject);
