@@ -15,11 +15,53 @@ document.getElementById("personal-intro").textContent = personal.introduction;
 //find the empty container in our HTML
 const container = document.getElementById("projects-container");
 
+/*
 //card for every project
 projects.forEach((project) => {
   const card = createProjectCard(project);
-
   container.appendChild(card);
+});
+*/
+
+//reusable project rendering function
+function displayProjects(projectList) {
+  container.innerHTML = "";
+
+  if (projectList.length === 0) {
+    container.textContent = "No projects found in this category.";
+    return;
+  }
+  projectList.forEach((project) => {
+    const card = createProjectCard(project);
+    container.appendChild(card);
+  });
+}
+
+//display all projects initially
+displayProjects(projects);
+// // displayProjects(webProjects);
+
+//filter buttons
+const filterButtons = document.querySelectorAll(".filter-btn");
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", function () {
+    filterButtons.forEach((filterButton) => {
+      filterButton.classList.remove("active");
+    });
+    button.classList.add("active");
+
+    const selectedCategory = button.dataset.category;
+
+    if (selectedCategory === "All") {
+      displayProjects(projects);
+    } else {
+      const filteredProjects = projects.filter((project) => {
+        return project.category === selectedCategory;
+      });
+      displayProjects(filteredProjects);
+    }
+  });
 });
 
 const educationContainer = document.getElementById("education-container");
@@ -232,18 +274,3 @@ contactForm.addEventListener("submit", function (event) {
 
   contactForm.reset();
 });
-
-const projectTitles = projects.map((project) => {
-  return project.title;
-});
-console.log("Project Titles:- ", projectTitles);
-
-const githubProjects = projects.filter((project) => {
-  return project.github;
-});
-console.log("Projects with github links:-", githubProjects);
-
-const selectedProject = projects.find((project) => {
-  return project.id === 2;
-});
-console.log("Selected Project:- ", selectedProject);
