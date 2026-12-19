@@ -24,15 +24,23 @@ projects.forEach((project) => {
 */
 
 //reusable project rendering function
-function displayProjects(projectList) {
+function displayProjects(projectList, searchText = "") {
   container.innerHTML = "";
 
   if (projectList.length === 0) {
-    container.textContent = "No projects found in this category.";
+    if (searchInput.value.trim() !== "" && selectedCategory !== "All") {
+      container.textContent = "No projects match your search in this category";
+    } else if (searchInput.value.trim() !== "") {
+      container.textContent = "No projects match your search";
+    } else {
+      container.textContent = "No projects available in this category";
+    }
+
     return;
   }
   projectList.forEach((project) => {
-    const card = createProjectCard(project);
+    // const card = createProjectCard(project);
+    const card = createProjectCard(project, searchText);
     container.appendChild(card);
   });
 }
@@ -41,26 +49,81 @@ function displayProjects(projectList) {
 displayProjects(projects);
 // // displayProjects(webProjects);
 
-//filter buttons
+// project filter buttons
 const filterButtons = document.querySelectorAll(".filter-btn");
+
+// project search
+let selectedCategory = "All";
+
+function updateDisplayedProjects() {
+  const searchText = searchInput.value.toLowerCase().trim();
+
+  const filteredProjects = projects.filter((project) => {
+    const matchesCategory =
+      selectedCategory === "All" || project.category === selectedCategory;
+
+    const matchesSearch =
+      project.title.toLowerCase().includes(searchText) ||
+      project.description.toLowerCase().includes(searchText);
+
+    return matchesCategory && matchesSearch;
+  });
+  // displayProjects(filteredProjects);
+  displayProjects(filteredProjects, searchText);
+}
+
+//project search
+const searchInput = document.getElementById("project-search");
+// console.log(searchInput);
+
+// searchInput.addEventListener("input", function () {
+//   const searchText = searchInput.value.toLowerCase();
+
+//   const searchedProjects = projects.filter((project) => {
+//     return (
+//       project.title.toLowerCase().includes(searchText) ||
+//       project.description.toLowerCase().includes(searchText)
+//     );
+//   });
+
+//   console.log("Searched projects are:", searchedProjects);
+// });
+
+searchInput.addEventListener("input", function () {
+  updateDisplayedProjects();
+});
+
+// filterButtons.forEach((button) => {
+//   button.addEventListener("click", function () {
+//     filterButtons.forEach((filterButton) => {
+//       filterButton.classList.remove("active");
+//     });
+//     button.classList.add("active");
+
+//     const selectedCategory = button.dataset.category;
+
+//     if (selectedCategory === "All") {
+//       displayProjects(projects);
+//     } else {
+//       const filteredProjects = projects.filter((project) => {
+//         return project.category === selectedCategory;
+//       });
+//       displayProjects(filteredProjects);
+//     }
+//   });
+// });
 
 filterButtons.forEach((button) => {
   button.addEventListener("click", function () {
     filterButtons.forEach((filterButton) => {
       filterButton.classList.remove("active");
     });
+
     button.classList.add("active");
 
-    const selectedCategory = button.dataset.category;
+    selectedCategory = button.dataset.category;
 
-    if (selectedCategory === "All") {
-      displayProjects(projects);
-    } else {
-      const filteredProjects = projects.filter((project) => {
-        return project.category === selectedCategory;
-      });
-      displayProjects(filteredProjects);
-    }
+    updateDisplayedProjects();
   });
 });
 
@@ -185,15 +248,53 @@ if (personal.resume) {
   contactContainer.appendChild(resumeLink);
 }
 
-function createProjectCard(project) {
+//highlighting the search result
+function highlightText(element, text, searchText) {
+  element.innerHTML = "";
+
+  const lowerText = text.toLowerCase();
+  const lowerSearch = searchText.toLowerCase();
+
+  let startIndex = 0;
+  let matchIndex = lowerText.indexOf(lowerSearch);
+
+  while (matchIndex !== -1) {
+    element.appendChild(
+      document.createTextNode(text.slice(startIndex, matchIndex)),
+    );
+
+    const mark = document.createElement("mark");
+    mark.textContent = text.slice(matchIndex, matchIndex + searchText.length);
+
+    element.appendChild(mark);
+
+    startIndex = matchIndex + searchText.length;
+
+    matchIndex = lowerText.indexOf(lowerSearch, startIndex);
+  }
+
+  element.appendChild(document.createTextNode(text.slice(startIndex)));
+}
+
+function createProjectCard(project, searchText = "") {
   const card = document.createElement("article");
   card.className = "project-card";
 
   const title = document.createElement("h3");
-  title.textContent = project.title;
+  // title.textContent = project.title;
+  if (searchText) {
+    highlightText(title, project.title, searchText);
+  } else {
+    title.textContent = project.title;
+  }
 
   const description = document.createElement("p");
-  description.textContent = project.description;
+  // description.textContent = project.description;
+  if (searchText) {
+    highlightText(description, project.description, searchText);
+  } else {
+    description.textContent = project.description;
+  }
 
   const technology = document.createElement("span");
   technology.className = "project-tech";

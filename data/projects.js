@@ -10,7 +10,7 @@ const projects = [
   },
   {
     id: 2,
-    title: "Mutli-page University Website",
+    title: "Multi-page University Website",
     description: "A website for an university which has multiple pages.",
     technology: "HTML, CSS",
     category: "Web Development",

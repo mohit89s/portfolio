@@ -464,3 +464,35 @@ body.light-theme nav a {
   color: #0f172a;
   border-color: #34d399;
 }
+
+/* project search */
+#project-search {
+  width: 100%;
+  max-width: 400px;
+  padding: 12px 15px;
+  background-color: #1e293b;
+  color: #ffffff;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+#project-search:focus {
+  border-color: #34d399;
+}
+
+#project-search::placeholder {
+  color: #94a3b8;
+}
+
+/* project search keyword highlighting */
+
+mark {
+  background-color: #34d399;
+  color: #0f172a;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-weight: 600;
+}
