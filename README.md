@@ -8,7 +8,7 @@ This project is also part of my hands-on learning journey in frontend developmen
 
 - **Dynamic content:** Personal information, education, experience, and skills are rendered using JavaScript data files.
 - **Project showcase:** Displays projects with descriptions, technologies, and available project links.
-- **Category filtering:** Filter projects by category, including Web Development and Data Science.
+- **Category filtering:** Filter projects by category, with Web Development and Data Science filter options.
 - **Live project search:** Search projects by title or description.
 - **Keyword highlighting:** Highlights matching text in project search results.
 - **Project previews:** Displays project images when an image is provided.
