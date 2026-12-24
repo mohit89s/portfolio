@@ -5,6 +5,7 @@ const projects = [
     description: "My first website for my portfolio.",
     technology: "HTML, CSS, JS",
     category: "Web Development",
+    image: "assests/images/portfolio.png",
     github: "https://github.com/mohit89s/portfolio",
     liveDemo: "",
   },

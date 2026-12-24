@@ -300,6 +300,17 @@ function createProjectCard(project, searchText = "") {
   technology.className = "project-tech";
   technology.textContent = project.technology;
 
+  //project preview image
+  let projectImage = null;
+
+  if (project.image) {
+    projectImage = document.createElement("img");
+
+    projectImage.src = project.image;
+    projectImage.alt = `${project.title} project preview`;
+    projectImage.className = "project-image";
+  }
+
   const links = document.createElement("div");
   links.className = "project-links";
 
@@ -325,6 +336,9 @@ function createProjectCard(project, searchText = "") {
     links.appendChild(demoLink);
   }
 
+  if (projectImage) {
+    card.append(projectImage);
+  }
   card.append(title, description, technology);
 
   if (links.children.length > 0) {
