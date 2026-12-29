@@ -336,6 +336,14 @@ function createProjectCard(project, searchText = "") {
     links.appendChild(demoLink);
   }
 
+  const detailsLink = document.createElement("a");
+
+  detailsLink.href = `project.html?id=${project.id}`;
+  detailsLink.target = "_blank";
+  detailsLink.textContent = "View Details";
+
+  links.appendChild(detailsLink);
+
   if (projectImage) {
     card.append(projectImage);
   }
