@@ -401,3 +401,46 @@ Each lesson represents a stage of practical development, combining concepts lear
 - Verified that cards without images retain the intended layout.
 
 **Status:** Implementation completed and tested. Changes committed to GitHub.
+
+---
+
+## Lesson 18 – Individual Project Detail Pages
+
+**Concepts Learned**
+
+- Understanding URL query parameters and how to retrieve them using `URLSearchParams`.
+- Finding specific objects in an array using the `find()` method.
+- Using conditional rendering to display content based on available data.
+- Dynamically creating HTML elements using JavaScript and `document.createElement()`.
+- Displaying project information dynamically using data from a JavaScript module.
+- Handling invalid project IDs and missing project information.
+
+**Features Implemented**
+
+- Created a reusable project detail page for individual projects.
+- Added a View Details link to each project card.
+- Implemented dynamic project information rendering.
+- Added conditional rendering for optional project sections and external links.
+- Added handling for invalid project IDs.
+
+**Implementation Details**
+
+- Created `project.html` as a reusable template for all project detail pages.
+- Created `project-detail.js` to handle URL parameters and dynamically render project information.
+- Used `URLSearchParams` to retrieve the project ID from the URL.
+- Used the `find()` method to identify the selected project in `data/projects.js`.
+- Extended project data with overview, features, technologies, learning details, and screenshot information.
+- Added conditional rendering so empty sections are hidden.
+- Displayed GitHub Repository and Live Demo links only when corresponding URLs are available.
+- Added styling for the project detail page while maintaining consistency with the existing portfolio design.
+
+**Verification**
+
+- Tested the detail pages for all four projects.
+- Verified that project information displays correctly.
+- Tested conditional rendering by temporarily removing technology information and checking that the section disappeared.
+- Verified that optional sections and unavailable external links are handled correctly.
+- Tested invalid project IDs and confirmed that the Project Not Found message appears.
+- Verified that the main portfolio and project detail pages work correctly.
+
+**Status:** Implementation completed and tested. Changes committed and pushed to GitHub in commit `421e3f8`.

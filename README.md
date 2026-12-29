@@ -12,6 +12,7 @@ This project is also part of my hands-on learning journey in frontend developmen
 - **Live project search:** Search projects by title or description.
 - **Keyword highlighting:** Highlights matching text in project search results.
 - **Project previews:** Displays project images when an image is provided.
+- **Individual project detail pages:** Each project has a dedicated page displaying its overview, technologies, key features, learning details, and available external links.
 - **Theme switching:** Switch between dark and light themes.
 - **About section:** Expand or collapse additional information.
 - **Contact section:** Displays available contact links and provides client-side form validation and feedback.
@@ -32,6 +33,8 @@ portfolio/
 ├── index.html
 ├── style.css
 ├── script.js
+├── project.html
+├── project-detail.js
 │
 ├── data/
 │   ├── projects.js

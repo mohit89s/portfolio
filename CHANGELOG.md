@@ -6,6 +6,25 @@ The entries are organized in reverse chronological order, with the most recent u
 
 ---
 
+## [2026-12-29] – Individual Project Detail Pages
+
+### Added
+
+- **Reusable project detail page:** Created `project.html` as a common template for displaying individual project information.
+- **View Details links:** Added links to project cards so visitors can open the corresponding detail page.
+- **Dynamic project details:** Used URL query parameters and project data from `data/projects.js` to display the selected project's information.
+- **Project information sections:** Added project overview, technologies used, key features, challenges and learning, and screenshots sections.
+- **Conditional content rendering:** Optional sections are hidden when their corresponding project data is missing or empty.
+- **Conditional external links:** GitHub Repository and Live Demo links are displayed only when URLs are available.
+- **Invalid project handling:** Added a Project Not Found message for invalid project IDs.
+
+### Improved
+
+- Added styling for the individual project detail page to maintain consistency with the existing portfolio design.
+- Kept the detail page reusable across all projects instead of creating separate HTML pages for each project.
+
+---
+
 ## [2026-12-24] – Project Previews and Documentation
 
 ### Added
